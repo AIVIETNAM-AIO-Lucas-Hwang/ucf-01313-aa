@@ -38,4 +38,4 @@ Frame-level ROC AUC on the three external datasets.
 
 The mean across all 15 scores is **0.7236**. FF-ALL averages **0.7564**. The official released DeepfakeBench UCF checkpoint averages **0.7747** on our same test crops. The authors' ICCV FF-ALL row averages **0.8580**. See the [checkpoint comparison](results/checkpoint_comparison.json) and the [full report](../../documents/report/ucf_reproduction.pdf). The FF++ c40 test score is pending.
 
-The five selected models are indexed in [checkpoints.json](results/checkpoints.json) with their variant, target Hugging Face artifact path, byte count and SHA-256. The checkpoint path for each variant ends in `best.pt`.
+The five selected models are stored in the [private Hugging Face checkpoint repository](https://huggingface.co/lucashwang0102/ucf-01313-aa-checkpoints). They are indexed in [checkpoints.json](results/checkpoints.json) with their variant, target Hugging Face artifact path, byte count and SHA-256. The checkpoint path for each variant ends in `best.pt`.
