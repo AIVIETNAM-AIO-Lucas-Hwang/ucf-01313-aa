@@ -1,0 +1,78 @@
+{
+  "released_checkpoint_url": "https://github.com/SCLBD/DeepfakeBench/releases/download/v1.0.1/ucf_best.pth",
+  "released_checkpoint_sha256": "4afa2517feeb473024e1b73049bfa61ce446eb4da14d17c864f2e2a76b3223e5",
+  "local_checkpoint_sha256": "37ecfba6df040e8b90a2d75909325669afe8e2797d1d443c9273ab70889a46cd",
+  "same_evaluator_and_manifests": true,
+  "batchnorm_updates_in_saved_backbones": {
+    "released": 2860,
+    "local": 8616
+  },
+  "covered_test_crops": 251077,
+  "datasets": {
+    "Celeb-DF-v2": {
+      "frames": 16420,
+      "videos": 518,
+      "manifest_sha256": "75c85672e579463cf2a67abc49629582024984a9353713a1b0ad093ec681d950",
+      "local_frame_auc": 0.7174212880585211,
+      "released_frame_auc": 0.7716593927112165,
+      "frame_auc_delta_pp": 5.423810465269541,
+      "local_video_auc": 0.7785360211500332,
+      "released_video_auc": 0.8374586913417053,
+      "published_deepfakebench_auc": 0.7527,
+      "published_iccv_auc": 0.824,
+      "released_metrics": {
+        "auc": 0.7716593927112165,
+        "video_auc": 0.8374586913417053,
+        "ap": 0.8606641450739814,
+        "eer": 0.303202846975089,
+        "acc": 0.6494518879415347
+      }
+    },
+    "DeepFakeDetection": {
+      "frames": 102541,
+      "videos": 3429,
+      "manifest_sha256": "a52efdf6d256c9cd17aa625421b861327f1d3700ce8f2eceeea096c5a3e0a485",
+      "local_frame_auc": 0.8410906760059951,
+      "released_frame_auc": 0.8209179717568684,
+      "frame_auc_delta_pp": -2.017270424912665,
+      "local_video_auc": 0.8894693240894984,
+      "released_video_auc": 0.866587058990546,
+      "published_deepfakebench_auc": 0.8074,
+      "published_iccv_auc": 0.945,
+      "released_metrics": {
+        "auc": 0.8209179717568684,
+        "video_auc": 0.866587058990546,
+        "ap": 0.974049920994829,
+        "eer": 0.25770412438320456,
+        "acc": 0.7556001989448123
+      }
+    },
+    "DFDC": {
+      "frames": 132116,
+      "videos": 4704,
+      "manifest_sha256": "564dc2f9c56fae6ad2e656e42b16b895eec626a045f76540f86894c21594d834",
+      "local_frame_auc": 0.7105938579825519,
+      "released_frame_auc": 0.731464930054093,
+      "frame_auc_delta_pp": 2.087107207154104,
+      "local_video_auc": 0.7368731958119784,
+      "released_video_auc": 0.7511126862048607,
+      "published_deepfakebench_auc": 0.7191,
+      "published_iccv_auc": 0.805,
+      "released_metrics": {
+        "auc": 0.731464930054093,
+        "video_auc": 0.7511126862048607,
+        "ap": 0.7506689731740652,
+        "eer": 0.3360942069074528,
+        "acc": 0.6576720457779527
+      }
+    }
+  },
+  "macro_auc": {
+    "local_frame_auc": 0.7563686073490227,
+    "released_frame_auc": 0.774680764840726,
+    "local_video_auc": 0.8016261803505034,
+    "released_video_auc": 0.8183861455123707,
+    "published_deepfakebench_auc": 0.7597333333333334,
+    "published_iccv_auc": 0.858
+  }
+}

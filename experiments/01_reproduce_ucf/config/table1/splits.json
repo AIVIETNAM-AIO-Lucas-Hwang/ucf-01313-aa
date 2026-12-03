@@ -1,0 +1,58 @@
+{
+  "FF-wo-DF": {
+    "training_manipulations": [
+      "FF-F2F",
+      "FF-FS",
+      "FF-NT"
+    ],
+    "training_fake_crops": {
+      "FF-F2F": 22991,
+      "FF-FS": 22999,
+      "FF-NT": 22973
+    },
+    "validation": "FF-wo-DF-validation",
+    "validation_crops": 17912
+  },
+  "FF-wo-F2F": {
+    "training_manipulations": [
+      "FF-DF",
+      "FF-FS",
+      "FF-NT"
+    ],
+    "training_fake_crops": {
+      "FF-DF": 22928,
+      "FF-FS": 22999,
+      "FF-NT": 22973
+    },
+    "validation": "FF-wo-F2F-validation",
+    "validation_crops": 17876
+  },
+  "FF-wo-FS": {
+    "training_manipulations": [
+      "FF-F2F",
+      "FF-DF",
+      "FF-NT"
+    ],
+    "training_fake_crops": {
+      "FF-F2F": 22991,
+      "FF-DF": 22928,
+      "FF-NT": 22973
+    },
+    "validation": "FF-wo-FS-validation",
+    "validation_crops": 17876
+  },
+  "FF-wo-NT": {
+    "training_manipulations": [
+      "FF-F2F",
+      "FF-DF",
+      "FF-FS"
+    ],
+    "training_fake_crops": {
+      "FF-F2F": 22991,
+      "FF-DF": 22928,
+      "FF-FS": 22999
+    },
+    "validation": "FF-wo-NT-validation",
+    "validation_crops": 17875
+  }
+}

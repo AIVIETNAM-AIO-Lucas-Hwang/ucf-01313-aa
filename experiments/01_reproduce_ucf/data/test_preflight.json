@@ -1,0 +1,23 @@
+{
+  "Celeb-DF-v2": {
+    "full_frames_checked": 16420,
+    "unique_video_ids": 518,
+    "smoke_frames": 36,
+    "final_batch_images": 4,
+    "passed": true
+  },
+  "DeepFakeDetection": {
+    "full_frames_checked": 102541,
+    "unique_video_ids": 3429,
+    "smoke_frames": 45,
+    "final_batch_images": 13,
+    "passed": true
+  },
+  "DFDC": {
+    "full_frames_checked": 132116,
+    "unique_video_ids": 4704,
+    "smoke_frames": 52,
+    "final_batch_images": 20,
+    "passed": true
+  }
+}

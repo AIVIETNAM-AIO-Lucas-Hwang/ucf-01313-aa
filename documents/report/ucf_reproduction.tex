@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\title{Experiment 1 --- Reproducing UCF for Face Forgery Detection}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Goal}
+
+We reproduced the main tests from the UCF paper using the released
+DeepfakeBench code. We trained five models on FaceForensics++ (FF++)
+and tested each model on Celeb-DF v2, DeepfakeDetection (DFD), and the
+Deepfake Detection Challenge (DFDC). These tests show how well a
+model trained on FF++ works on videos from other datasets.
+
+\section{Dataset preparation}
+
+We used the c23 version of FF++, which is the lightly compressed
+version. The four fake methods are DeepFakes (DF), Face2Face (F2F),
+FaceSwap (FS), and NeuralTextures (NT).
+We used the official lists of 720 training, 140 validation, and 140
+test source videos. The supplement lists 740 training videos.
+
+The DeepfakeBench pipeline takes up to 32 frames from each video and
+uses Dlib to find and align the face. The model receives face crops of
+$256\times256$ pixels. We reused existing PNG crops and checked that
+sampled files matched the archive files. Four FF++ c23
+training videos had missing crops. We ran Dlib again on all 32 sampled
+frames of each video. It found no face, so we left those four videos
+out of training.
+
+We used \path{prepare_data.py} to build JSON lists of the video IDs,
+labels, and paths to face crops. We used the saved test lists for
+Celeb-DF v2 and DFD. For DFDC, we read the test labels from
+\path{DFDC.zip} and included the videos with face crops. This gave
+4,704 of the 5,000 videos in the DFDC test list.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llrr}
+\toprule
+Dataset & Split & Videos & Face crops \\
+\midrule
+FaceForensics++ c23 & Train & 3,596 & 114,884 \\
+FaceForensics++ c23 & Validation & 700 & 22,354 \\
+FaceForensics++ c23 & Prepared test split & 700 & 22,388 \\
+Celeb-DF v2 & Test & 518 & 16,420 \\
+DFD c23 & Test & 3,429 & 102,541 \\
+DFDC & Public test & 4,704 & 132,116 \\
+\bottomrule
+\end{tabular}
+\caption*{Dataset sizes before the training loader forms image pairs.}
+\end{table}
+
+\section{How the UCF model works}
+
+The paper uses two separate Xception encoders. An encoder turns an
+image into a set of features. One encoder learns the \textbf{content}
+of the face, such as its shape. The other learns \textbf{forgery
+features}, which are clues that the face was changed.
+
+\begin{itemize}
+\item \textbf{Common features} aim to capture clues shared by different
+types of fake faces. The common head averages these features over the
+image and uses them to give a real or fake score.
+\item \textbf{Specific features} give clues about how the face was changed.
+The specific head learns to recognize the real class and the fake methods
+present in the training split.
+\item \textbf{Reconstruction} helps the two encoders learn separate roles.
+A decoder builds a face again from its content and forgery features.
+It does this with features from the same image and with forgery features
+swapped between two images. A contrastive loss brings similar
+features closer and pushes different features apart.
+\end{itemize}
+
+The idea is that shared clues can help UCF detect fakes in new datasets.
+The test score follows this path.
+\begin{center}
+\small
+Face crop \(\rightarrow\) Forgery encoder \(\rightarrow\) Common features
+\(\rightarrow\) Real or fake score
+\end{center}
+
+\section{Training setup and time}
+
+\textbf{Training groups.} FF-ALL uses all four fake methods. Each FF-wo
+run leaves out the method in its name from both training and validation.
+For example, FF-wo-F2F uses DF, FS, and NT. We used
+\path{prepare_table1.py} to make the four FF-wo settings. We trained
+FF-ALL with \path{run_ucf.sh} and the FF-wo models with
+\path{run_table1.py}.
+
+\textbf{Settings.} Each run started with Xception weights learned on
+ImageNet. We used one NVIDIA RTX 4080 SUPER, the Adam optimizer,
+a learning rate of 0.0002, and seed 1024. Each batch held 16 pairs
+of images, for a total of 32 images. For each fake crop, the loader
+chose a real crop at random. During training it could flip, rotate,
+blur, change the color of, or compress an image.
+
+\textbf{Stopping and model choice.} We set a limit of 15 epochs.
+After each epoch, we compare the best validation AUC with the last
+value that counted as an improvement. An increase of at least 0.001
+resets the count. A run can stop early once it has finished at least
+six epochs and seen three epochs in a row without enough improvement.
+For each run we keep the saved model,
+or checkpoint, with the highest FF++ validation AUC. FF-ALL reached
+its best score during epoch 2 and stopped after epoch 6.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Run & Epochs & Best val.\ AUC & Train and validation & External tests \\
+\midrule
+FF-ALL   & 6 & 0.9842 & 4 h 13 min & about 24 min \\
+FF-wo-DF & 6 & 0.9802 & 3 h 09 min & about 22 min \\
+FF-wo-F2F & 6 & 0.9828 & 3 h 09 min & about 10 min \\
+FF-wo-FS & 7 & 0.9817 & 3 h 49 min & about 11 min \\
+FF-wo-NT & 7 & 0.9939 & 4 h 23 min & about 11 min \\
+\bottomrule
+\end{tabular}
+\caption*{Times for the final runs. We rounded the times to minutes.}
+\end{table}
+
+The five final runs and their external tests took about 20 hours in
+total. The last test finished on 3 December 2026 at 06:38 Taipei time.
+In an earlier attempt, the evaluator stopped because the model output
+had no fake score field. We updated the output to return the score the
+model already calculated.
+
+\section{How we tested the models}
+
+We loaded the best checkpoint from each run and scored the test crops
+from Celeb-DF v2, DFD, and DFDC in batches of 32 images. We use these
+three datasets only for testing. The same
+251,077 test crops were used for each run. Each crop has a real or fake
+label and gets a fake score between 0 and 1.
+
+For \textbf{frame-level ROC AUC}, we try many score cutoffs. For each
+cutoff we count how often the model finds a fake and how often it
+marks a real frame as fake. AUC is the area under this curve. A score
+of 1.0 is perfect and 0.5 is the level of random guesses. We also
+measured \textbf{video-level AUC} by first taking the mean fake score
+of the frames in each video.
+
+\section{Results}
+
+Tables~\ref{tab:generalization}--\ref{tab:disentanglement} report
+frame-level AUC. The scores for other methods come from the UCF
+paper. Tables~\ref{tab:sota} and \ref{tab:disentanglement} also
+include the published DeepfakeBench scores. For our scores, the
+CelebDF columns use Celeb-DF v2. A dash marks a score that is
+unavailable in Tables~\ref{tab:sota} and \ref{tab:disentanglement}.
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+Method & \multicolumn{3}{c}{FF-ALL}
+       & \multicolumn{3}{c}{FF-wo-DF}
+       & \multicolumn{3}{c}{FF-wo-F2F}
+       & \multicolumn{3}{c}{FF-wo-FS}
+       & \multicolumn{3}{c}{FF-wo-NT} & Avg. \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+ & DFDC & CelebDF & DFD & DFDC & CelebDF & DFD
+ & DFDC & CelebDF & DFD & DFDC & CelebDF & DFD
+ & DFDC & CelebDF & DFD & \\
+\midrule
+\textbf{UCF (our reproduction)} & 0.7106 & 0.7174 & 0.8411
+ & 0.6587 & 0.6576 & 0.7109
+ & 0.7289 & 0.7222 & 0.7820
+ & 0.6828 & 0.6996 & 0.8345
+ & 0.7079 & 0.6320 & 0.7684 & \textbf{0.7236} \\
+\midrule
+Xception & 0.651 & 0.672 & 0.727 & 0.651 & 0.660 & 0.633 & 0.646 & 0.716 & 0.794 & 0.665 & 0.737 & 0.826 & 0.647 & 0.709 & 0.798 & 0.702 \\
+Liang et al. & 0.700 & 0.706 & 0.829 & 0.707 & 0.699 & 0.794 & 0.705 & 0.698 & 0.844 & 0.709 & 0.713 & 0.851 & 0.667 & 0.672 & 0.750 & 0.736 \\
+CORE & 0.658 & 0.708 & 0.917 & 0.630 & 0.644 & 0.807 & 0.671 & 0.708 & 0.923 & 0.663 & 0.711 & 0.925 & 0.653 & 0.689 & 0.920 & 0.748 \\
+RECCE & 0.635 & 0.756 & 0.933 & 0.636 & 0.604 & 0.821 & 0.661 & 0.724 & 0.930 & 0.651 & 0.778 & 0.928 & 0.659 & 0.754 & 0.932 & 0.760 \\
+FWA & 0.650 & 0.755 & 0.870 & 0.635 & 0.771 & 0.885 & 0.701 & 0.778 & 0.924 & 0.689 & 0.752 & 0.850 & 0.670 & 0.744 & 0.875 & 0.770 \\
+Face X-ray & 0.710 & 0.740 & 0.890 & 0.726 & 0.668 & 0.838 & 0.734 & 0.716 & 0.899 & 0.705 & 0.693 & 0.907 & 0.731 & 0.731 & 0.901 & 0.773 \\
+SLADD & 0.751 & 0.753 & 0.900 & 0.738 & 0.705 & 0.841 & 0.757 & 0.754 & 0.815 & 0.713 & 0.733 & 0.883 & 0.754 & 0.741 & 0.894 & 0.782 \\
+F3Net & 0.743 & 0.668 & 0.926 & 0.748 & 0.648 & 0.872 & 0.765 & 0.692 & 0.914 & 0.719 & 0.680 & 0.925 & 0.779 & 0.760 & 0.933 & 0.785 \\
+SRM & 0.771 & 0.770 & 0.915 & 0.743 & 0.746 & 0.874 & 0.745 & 0.757 & 0.909 & 0.699 & 0.768 & 0.923 & 0.778 & 0.779 & 0.891 & 0.805 \\
+SPSL & 0.742 & 0.787 & 0.927 & 0.749 & 0.753 & 0.898 & 0.759 & 0.797 & 0.929 & 0.664 & 0.794 & 0.924 & 0.797 & 0.813 & 0.924 & 0.817 \\
+UCF (ICCV 2023) & 0.805 & 0.824 & 0.945 & 0.767 & 0.749 & 0.870 & 0.765 & 0.782 & 0.908 & 0.711 & 0.800 & 0.943 & 0.800 & 0.808 & 0.943 & 0.828 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-dataset generalization by training configuration, following
+UCF Table 1. The first row shows all 15 scores from our five runs.
+FF-ALL includes all four forgery methods. Each FF-wo configuration
+excludes the named method. Avg.\ is the mean of the 15 scores.
+The reproduced FF-ALL, FF-wo-DF, and FF-wo-F2F runs completed six
+epochs each. FF-wo-FS and FF-wo-NT completed seven epochs each.}
+\label{tab:generalization}
+\end{table}
+\end{landscape}
+
+\paragraph{Table 1 comparison.}
+Our mean across the 15 scores is 0.7236. The paper reports 0.828.
+Among our five runs, FF-ALL had the highest mean on the three test
+sets, with 0.7564.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Model & Training set & CelebDF & DFDC \\
+\midrule
+Two-stream & FF++ & 0.538 & \textemdash \\
+Meso4 & Self-made & 0.548 & 0.497 \\
+MesoInception4 & Self-made & 0.536 & 0.499 \\
+DSP-FWA & FF++ & 0.646 & 0.646 \\
+VA-MLP & FF++ & 0.550 & \textemdash \\
+Multi-task & FF++ & 0.543 & \textemdash \\
+Headpose & UADFV & 0.546 & \textemdash \\
+Capsule & FF++ & 0.575 & 0.575 \\
+SMIL & FF++ & 0.563 & 0.563 \\
+Two-branch & FF++ & 0.734 & 0.734 \\
+Schwarcz et al. & FF++ & 0.667 & 0.673 \\
+PEL & FF++ & 0.692 & 0.633 \\
+MADD & FF++ & 0.674 & \textemdash \\
+Local relation & FF++ & 0.783 & 0.765 \\
+CFFs & FF++ & 0.742 & 0.721 \\
+Zhuang et al. & FF++ & 0.728 & \textemdash \\
+SFDG & FF++ & 0.758 & 0.736 \\
+UCF (ICCV 2023) & FF++ & 0.824 & 0.805 \\
+\midrule
+UCF (DeepfakeBench) & FF++ c23 & 0.7527 & 0.7191 \\
+\textbf{UCF (our reproduction)} & FF++ c23 (FF-ALL) & 0.7174 & 0.7106 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison on CelebDF and DFDC, following UCF Table 2.
+Our row uses the FF-ALL checkpoint from Table~\ref{tab:generalization}.}
+\label{tab:sota}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Training & Method & \multicolumn{4}{c}{Testing AUC} \\
+\cmidrule(l){3-6}
+ & & FF++ (LQ) & CelebDF & DFD & DFDC \\
+\midrule
+FF++ & Xception & 0.683 & 0.672 & 0.727 & 0.651 \\
+FF++ & Liang et al. & 0.714 & 0.706 & 0.829 & 0.700 \\
+FF++ & UCF (ICCV 2023) & 0.833 & 0.824 & 0.945 & 0.805 \\
+\midrule
+FF++ c23 & UCF (DeepfakeBench) & \textemdash & 0.7527 & 0.8074 & 0.7191 \\
+FF++ c23 (FF-ALL) & \textbf{UCF (our reproduction)} & \textemdash & 0.7174 & 0.8411 & 0.7106 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison with Xception and the method by Liang et al.,
+following UCF Table 3.
+Our row uses the same FF-ALL checkpoint. FF++ (LQ) is the heavily
+compressed c40 test set. Our local FF++ archive contains c23 crops,
+so our c40 score is unavailable.}
+\label{tab:disentanglement}
+\end{table}
+
+\paragraph{What the results show.}
+Compared with the DeepfakeBench reference, our FF-ALL AUC is 3.53
+percentage points lower on Celeb-DF v2, 3.37 points higher on DFD,
+and 0.85 points lower on DFDC. The tests use our local crop lists.
+The exact frame lists in the UCF paper are unknown. Each setting
+was trained once.
+
+\paragraph{Video-level scores.}
+The FF-ALL video AUC is 0.7785 on Celeb-DF v2, 0.8895 on DFD,
+and 0.7369 on DFDC.
+
+\section*{References}
+\begin{itemize}
+\item Z.\ Yan, Y.\ Zhang, Y.\ Fan, and B.\ Wu.
+  \href{https://openaccess.thecvf.com/content/ICCV2023/papers/Yan_UCF_Uncovering_Common_Features_for_Generalizable_Deepfake_Detection_ICCV_2023_paper.pdf}{UCF: Uncovering Common Features for Generalizable Deepfake Detection}.
+  ICCV 2023.
+  \href{https://openaccess.thecvf.com/content/ICCV2023/supplemental/Yan_UCF_Uncovering_Common_ICCV_2023_supplemental.pdf}{Supplementary material}.
+\item Z.\ Yan et al.
+  \href{https://arxiv.org/abs/2307.01426}{DeepfakeBench: A Comprehensive Benchmark of Deepfake Detection}.
+  NeurIPS 2023 Datasets and Benchmarks.
+\end{itemize}
+
+\end{document}

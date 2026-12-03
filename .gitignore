@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+.runtime/
+*.pth
+*.pt
+*.safetensors
+experiments/*/runs/
+experiments/*/data/rgb/
+experiments/*/data/manifests/
+*.aux
+*.log
+*.out

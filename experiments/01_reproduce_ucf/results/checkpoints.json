@@ -1,0 +1,32 @@
+{
+  "FF-ALL": {
+    "artifact_path": "experiment-01/FF-ALL/best.pt",
+    "original_filename": "ckpt_best.pth",
+    "sha256": "37ecfba6df040e8b90a2d75909325669afe8e2797d1d443c9273ab70889a46cd",
+    "size_bytes": 188008058
+  },
+  "FF-wo-DF": {
+    "artifact_path": "experiment-01/FF-wo-DF/best.pt",
+    "original_filename": "ckpt_best.pth",
+    "sha256": "750cebb64e20c915a34a5f7d72c9a580410418b521844fffb3136837aa0b9d10",
+    "size_bytes": 188006010
+  },
+  "FF-wo-F2F": {
+    "artifact_path": "experiment-01/FF-wo-F2F/best.pt",
+    "original_filename": "ckpt_best.pth",
+    "sha256": "65902eb52832259aedd33370d0ad2601e77c9bd59c50939d8311b2918a14cc49",
+    "size_bytes": 188006010
+  },
+  "FF-wo-FS": {
+    "artifact_path": "experiment-01/FF-wo-FS/best.pt",
+    "original_filename": "ckpt_best.pth",
+    "sha256": "e4e25a280686430421bb9f0259f9716655aa58b5142296356b2c0920572b02e6",
+    "size_bytes": 188006010
+  },
+  "FF-wo-NT": {
+    "artifact_path": "experiment-01/FF-wo-NT/best.pt",
+    "original_filename": "ckpt_best.pth",
+    "sha256": "16aa2e3c8b5deae4c43d49033dfb14d05fa68f3c03a76304772b1b39177a6ae8",
+    "size_bytes": 188006010
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "training_pairs_per_pass": 91891,
+  "updates_per_epoch": 5744,
+  "fake_crops_by_ucf_label": {
+    "2": 22991,
+    "1": 22928,
+    "3": 22999,
+    "4": 22973
+  },
+  "batch_shape": [
+    32,
+    3,
+    256,
+    256
+  ],
+  "binary_labels": [
+    16,
+    16
+  ],
+  "gpu_forward_loss": 1.9970118999481201,
+  "evaluation": {
+    "FF-validation": {
+      "frames": 22354,
+      "labels": {
+        "0": 4477,
+        "4": 4479,
+        "2": 4478,
+        "1": 4442,
+        "3": 4478
+      }
+    },
+    "FaceForensics++": {
+      "frames": 22388,
+      "labels": {
+        "2": 4480,
+        "1": 4473,
+        "4": 4479,
+        "3": 4477,
+        "0": 4479
+      }
+    },
+    "Celeb-DF-v2": {
+      "frames": 16420,
+      "labels": {
+        "1": 10800,
+        "0": 5620
+      }
+    },
+    "DeepFakeDetection": {
+      "frames": 102541,
+      "labels": {
+        "1": 91800,
+        "0": 10741
+      }
+    },
+    "DFDC": {
+      "frames": 132116,
+      "labels": {
+        "1": 68851,
+        "0": 63265
+      }
+    }
+  }
+}

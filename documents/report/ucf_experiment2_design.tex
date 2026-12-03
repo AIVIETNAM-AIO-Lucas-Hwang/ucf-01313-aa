@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath,booktabs,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Phương pháp cải tiến UCF}
+\end{center}
+
+\textbf{Mục tiêu.} Tăng AUC trung bình theo khung hình trên Celeb-DF v2,
+DFD và DFDC từ \textbf{75,64\%} lên \textbf{78,64--80,64\%}.
+Mức 75,64\% là UCF do nhóm huấn luyện. Checkpoint UCF do DeepfakeBench
+phát hành đạt \textbf{77,47\%} trên cùng khung hình và cách tính AUC.
+Mục tiêu 3--5 điểm phần trăm được tính từ mốc của nhóm và cao hơn
+cả điểm của checkpoint phát hành.
+
+\section*{Module mới nằm ở đâu?}
+\label{sec:improvement-method}
+
+UCF gộp đặc trưng bằng cách lấy trung bình mọi vùng. Dấu vết giả mạo
+ở một vùng nhỏ có thể bị loãng. Module mới cho mô hình học vùng nào
+cần được chú ý hơn trước khi chấm điểm thật--giả.
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=black!55, rounded corners=3pt, align=center,
+    minimum height=9mm, minimum width=25mm, inner sep=3pt, font=\small},
+  added/.style={box, draw=blue!60!black, fill=blue!8},
+  flow/.style={->, semithick},
+  training/.style={->, dashed, semithick}
+]
+  \node[box] (image) at (0,0) {Ảnh\\khuôn mặt};
+  \node[box] (common) at (3.2,0) {Đặc trưng\\chung của UCF};
+  \node[added] (pool) at (6.4,0) {Gộp theo vùng\\\textbf{+ gate ở lượt E}};
+  \node[box] (head) at (9.6,0) {Bộ phân loại\\của UCF};
+  \node[box] (score) at (12.8,0) {Điểm\\thật--giả};
+
+  \node[box] (pair) at (0,-1.55) {Cặp thật--giả\\cùng video gốc};
+  \node[box] (reconstruct) at (6.4,-1.55) {Tái tạo chéo\\ảnh của UCF};
+  \node[added] (rank) at (12.8,-1.55) {Loss xếp hạng\\theo cặp};
+
+  \draw[flow] (image) -- (common);
+  \draw[flow] (common) -- (pool);
+  \draw[flow] (pool) -- (head);
+  \draw[flow] (head) -- (score);
+  \draw[training] (pair) -- (reconstruct);
+  \draw[training] (pair.south) -- ++(0,-0.4) -| (rank.south);
+  \draw[training] (score) -- (rank);
+\end{tikzpicture}
+
+{\small Đường liền dùng để chấm điểm từng ảnh. Đường đứt chỉ dùng khi huấn luyện.}
+\end{center}
+
+\textbf{Gộp theo vùng (D).} Module thay bước gộp trong nhánh
+\texttt{head\_sha}. Đầu ra trộn 50\% vector trung bình toàn ảnh $z_g$
+và 50\% vector gộp theo trọng số vùng $z_l$. Mọi vùng bắt đầu với
+trọng số bằng nhau. Module thêm 8.224 tham số. Vector gộp đi vào bộ
+phân loại và loss tương phản của UCF.
+
+\textbf{Cổng thích nghi (E).} Gate học tỷ lệ trộn riêng cho từng ảnh
+từ độ chênh giữa hai vector gộp. Gọi $\alpha$ là phần trọng số dành
+cho nhánh theo vùng.
+\[
+d=\operatorname{LN}(|z_l-z_g|),\qquad
+\alpha=0{,}25+0{,}5\,\sigma(w^\top d+b),\qquad
+z=(1-\alpha)z_g+\alpha z_l .
+\]
+$\operatorname{LN}$ là chuẩn hóa theo kênh, với hệ số cố định.
+Khởi tạo $w=b=0$ để E bắt đầu ở tỷ lệ 50/50. Mỗi nhánh luôn đóng
+góp ít nhất 25\%. Gate thêm 257 tham số và tính trực tiếp từ một ảnh
+khi suy luận.
+\href{https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_Selective_Kernel_Networks_CVPR_2019_paper.pdf#page=3}{Ý tưởng trộn nhánh theo đầu vào}
+
+\textbf{Học theo cặp.} Mỗi ảnh giả ghép với ảnh thật gần nhất từ cùng
+video gốc. Chọn các cặp lệch tối đa 4 chỉ số khung hình. Manifest
+hiện có 70.002 cặp đạt điều kiện này, tương đương 76,2\% tổng số
+ảnh giả. Riêng Face2Face có độ phủ 52,5\%. Khi tái tạo chéo, UCF trao đổi
+đặc trưng giả mạo giữa hai ảnh trong cặp. Loss xếp hạng, với hệ số
+0,1, khuyến khích điểm giả của ảnh giả cao hơn ảnh thật tương ứng.
+Cặp thiếu ảnh thật phù hợp dùng ảnh thật dự phòng cho loss UCF gốc.
+Tái tạo chéo dùng đặc trưng trước bước xáo của UCF. Xếp hạng dùng
+điểm trước dropout và theo đúng thứ tự cặp.
+
+\section*{Cách kiểm chứng}
+
+\begin{center}
+\begin{tabular}{@{}l p{0.4\linewidth} p{0.44\linewidth}@{}}
+\toprule
+Lượt & Cặp dùng để tái tạo chéo & Nhánh phân loại \\
+\midrule
+A & Xáo cặp giữa các video trong cùng batch & Gộp trung bình của UCF \\
+B & Ghép cùng video gốc & Gộp trung bình của UCF \\
+C & Ghép cùng video gốc & Gộp trung bình và loss xếp hạng \\
+D & Ghép cùng video gốc & Gộp theo vùng và loss xếp hạng \\
+E & Ghép cùng video gốc & Gộp theo vùng có gate và loss xếp hạng \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Các lượt dùng cùng ảnh, batch và phép tăng cường, mỗi lượt 6 epoch
+trên FF++ c23. Dùng chung phép tăng cường cho hai ảnh trong cặp hợp
+lệ. \textbf{B--A} đo tác dụng của ghép cặp, \textbf{C--B} đo tác dụng
+của loss xếp hạng, \textbf{D--C} đo tác dụng của gộp theo vùng và
+\textbf{E--D} đo tác dụng của gate.
+
+Chạy thử một batch để kiểm tra cặp ảnh, loss và tỷ lệ 50/50 lúc
+khởi tạo gate. Chọn checkpoint bằng tập validation FF++. Đo AUC
+từng bộ ngoài trên cùng khung hình với hai mốc UCF và tính khoảng
+tin cậy của mức tăng bằng lấy mẫu lại theo video.
+Giữ gate nếu E đạt ít nhất 78,64\% và AUC tăng rõ so với D. Năm
+lượt dự kiến khoảng 23 giờ GPU theo tốc độ baseline với một seed.
+Lưu checkpoint trên ổ dữ liệu đã dùng cho các lượt FF-wo.
+
+\textbf{Bộ dữ liệu mới.} UADFV có 98 video trên máy và là ứng viên
+kiểm tra bổ sung sau khi chốt cấu hình. Trước khi dùng, xác minh
+trùng lặp nguồn với FF++ và lịch sử đánh giá trên bộ này.
+\href{https://arxiv.org/abs/1811.00661}{Bài giới thiệu UADFV}
+
+\textbf{Cơ sở chọn hướng.} Thí nghiệm ghép cặp của GenD tăng AUC
+theo video 4,7 điểm. LAA-Net cho thấy giám sát theo vùng có thể giúp
+tổng quát hóa. Các lượt đối chứng đo tác dụng của các ý tưởng này
+trên UCF.
+\href{https://arxiv.org/pdf/2508.06248#page=13}{GenD} ·
+\href{https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136740122.pdf#page=11}{Liang và cộng sự} ·
+\href{https://openaccess.thecvf.com/content/CVPR2024/papers/Nguyen_LAA-Net_Localized_Artifact_Attention_Network_for_Quality-Agnostic_and_Generalizable_Deepfake_CVPR_2024_paper.pdf#page=6}{LAA-Net} ·
+\href{https://arxiv.org/pdf/2611.21846#page=9}{Gupta và cộng sự}
+
+\end{document}

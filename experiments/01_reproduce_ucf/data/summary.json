@@ -1,0 +1,125 @@
+{
+  "ff_c23": {
+    "train": {
+      "FF-real": {
+        "videos": 719,
+        "frames": 22993
+      },
+      "FF-DF": {
+        "videos": 719,
+        "frames": 22928
+      },
+      "FF-F2F": {
+        "videos": 719,
+        "frames": 22991
+      },
+      "FF-FS": {
+        "videos": 720,
+        "frames": 22999
+      },
+      "FF-NT": {
+        "videos": 719,
+        "frames": 22973
+      }
+    },
+    "val": {
+      "FF-real": {
+        "videos": 140,
+        "frames": 4477
+      },
+      "FF-DF": {
+        "videos": 140,
+        "frames": 4442
+      },
+      "FF-F2F": {
+        "videos": 140,
+        "frames": 4478
+      },
+      "FF-FS": {
+        "videos": 140,
+        "frames": 4478
+      },
+      "FF-NT": {
+        "videos": 140,
+        "frames": 4479
+      }
+    },
+    "test": {
+      "FF-real": {
+        "videos": 140,
+        "frames": 4479
+      },
+      "FF-DF": {
+        "videos": 140,
+        "frames": 4473
+      },
+      "FF-F2F": {
+        "videos": 140,
+        "frames": 4480
+      },
+      "FF-FS": {
+        "videos": 140,
+        "frames": 4477
+      },
+      "FF-NT": {
+        "videos": 140,
+        "frames": 4479
+      }
+    }
+  },
+  "ff_missing_crops": [
+    {
+      "split": "train",
+      "label": "FF-real",
+      "video": "281"
+    },
+    {
+      "split": "train",
+      "label": "FF-DF",
+      "video": "281_474"
+    },
+    {
+      "split": "train",
+      "label": "FF-F2F",
+      "video": "281_474"
+    },
+    {
+      "split": "train",
+      "label": "FF-NT",
+      "video": "281_474"
+    }
+  ],
+  "evaluation": {
+    "Celeb-DF-v2": {
+      "CelebDFv2_real": {
+        "videos": 178,
+        "frames": 5620
+      },
+      "CelebDFv2_fake": {
+        "videos": 340,
+        "frames": 10800
+      }
+    },
+    "DeepFakeDetection": {
+      "DFD_fake": {
+        "videos": 3066,
+        "frames": 91800
+      },
+      "DFD_real": {
+        "videos": 363,
+        "frames": 10741
+      }
+    },
+    "DFDC": {
+      "DFDC_Real": {
+        "videos": 2315,
+        "frames": 63265
+      },
+      "DFDC_Fake": {
+        "videos": 2389,
+        "frames": 68851
+      }
+    }
+  },
+  "dfdc_listed_videos": 5000
+}
