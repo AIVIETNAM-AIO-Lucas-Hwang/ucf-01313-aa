@@ -1,0 +1,10 @@
+{
+  "variant": "paper",
+  "epochs": 6,
+  "best_at": [
+    2,
+    5744
+  ],
+  "validation_auc": 0.9826599450850011,
+  "checkpoint_sha256": "c04051b6ee3cc82ea0c334f9ee60d9b7a2e6a18347409bac6ea879cde37ae52f"
+}

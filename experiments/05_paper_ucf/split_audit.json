@@ -1,0 +1,29 @@
+{
+  "official_split": {
+    "train": 720,
+    "val": 140,
+    "test": 140
+  },
+  "source_overlap": 0,
+  "train": {
+    "FF-real": 22993,
+    "FF-DF": 22928,
+    "FF-F2F": 22991,
+    "FF-FS": 22999,
+    "FF-NT": 22973
+  },
+  "val": {
+    "FF-real": 4477,
+    "FF-DF": 4442,
+    "FF-F2F": 4478,
+    "FF-FS": 4478,
+    "FF-NT": 4479
+  },
+  "eye_tilt_deg_p50_p95": [
+    2.908247952304613,
+    5.44345782364913
+  ],
+  "train_real_landmarks": 22993,
+  "cached_bytes_checked_by_crc": true,
+  "max_frames_per_video": 32
+}

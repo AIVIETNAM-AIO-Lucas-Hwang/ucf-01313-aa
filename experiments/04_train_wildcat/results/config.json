@@ -1,0 +1,21 @@
+{
+  "seed": 1024,
+  "train": [
+    "FF-F2F",
+    "FF-DF",
+    "FF-FS",
+    "FF-NT"
+  ],
+  "mask_weight": 0.05,
+  "primary_head": "hybrid",
+  "selection": "FF-validation AUC",
+  "lr": 0.0002,
+  "batch_pairs": 16,
+  "max_epochs": 15,
+  "min_epochs": 6,
+  "patience": 3,
+  "min_delta": 0.001,
+  "train_sha256": "3139d4580f8e8032652dd9f2e4ffdd7dfd759b5166291a80e458c5464cc04478",
+  "validation_sha256": "f634bd68dbb56620c9059e0e2d671f738e379c3588e8c95fe99ececbea35a978",
+  "train_code_sha256": "4d597a8c574df284734c540037e4c33b1b89ebadbf5f0f6f7cca570bc4ad988b"
+}

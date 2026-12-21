@@ -1,0 +1,56 @@
+{
+  "checkpoint_sha256": "0d68a2a3a0712a7d4684715616a9468d48dd11dfefcb221e2c979f5737ccd1b8",
+  "archive_sha256": "f472757cd9aa2d163a94d24f842b3002f729ce4f922ff360455b0ec872438813",
+  "training_png_checked": 114884,
+  "size_crc_matches": 0,
+  "frames": 3099,
+  "videos": 98,
+  "pairs": 49,
+  "fake_frames": 1551,
+  "metrics": {
+    "ucf": {
+      "acc": 0.8576960309777347,
+      "auc": 0.9465169591344752,
+      "balanced_acc": 0.8576368584409158,
+      "recall_fake": 0.9187620889748549,
+      "recall_real": 0.7965116279069767,
+      "video_auc": 0.97667638483965,
+      "video_acc": 0.8979591836734694,
+      "val_threshold_acc": 0.8780251694094869,
+      "val_threshold_balanced_acc": 0.8780381749209062
+    },
+    "local_mean": {
+      "acc": 0.8544691836076154,
+      "auc": 0.9474753305777551,
+      "balanced_acc": 0.8544018862549294,
+      "recall_fake": 0.9239200515796261,
+      "recall_real": 0.7848837209302326,
+      "video_auc": 0.9750104123281965,
+      "video_acc": 0.8877551020408163,
+      "val_threshold_acc": 0.8812520167796063,
+      "val_threshold_balanced_acc": 0.8812662748214455
+    },
+    "wildcat": {
+      "acc": 0.7757341077767022,
+      "auc": 0.9473470479160733,
+      "balanced_acc": 0.775544285007422,
+      "recall_fake": 0.9716312056737588,
+      "recall_real": 0.5794573643410852,
+      "video_auc": 0.9616826322365681,
+      "video_acc": 0.7448979591836735,
+      "val_threshold_acc": 0.8851242336237496,
+      "val_threshold_balanced_acc": 0.8851359962814688
+    },
+    "hybrid": {
+      "acc": 0.8170377541142304,
+      "auc": 0.9476894126819905,
+      "balanced_acc": 0.8168998245692951,
+      "recall_fake": 0.9593810444874274,
+      "recall_real": 0.6744186046511628,
+      "video_auc": 0.967930029154519,
+      "video_acc": 0.8469387755102041,
+      "val_threshold_acc": 0.883188125201678,
+      "val_threshold_balanced_acc": 0.8831992612917897
+    }
+  }
+}

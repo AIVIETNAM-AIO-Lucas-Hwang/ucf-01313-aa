@@ -1,0 +1,64 @@
+{
+  "note": "Exploratory equal-logit mean after reviewing single-model results.",
+  "datasets": {
+    "FF-validation": {
+      "auc": 0.9879276438034008,
+      "video_auc": 0.994719387755102,
+      "acc": 0.9597387492171423,
+      "balanced_acc": 0.9486258124833846
+    },
+    "FaceForensics++": {
+      "auc": 0.9873675068186938,
+      "video_auc": 0.9953061224489795,
+      "acc": 0.9543505449347864,
+      "balanced_acc": 0.9338796615984626
+    },
+    "Celeb-DF-v2": {
+      "auc": 0.7152795736127586,
+      "video_auc": 0.7883179114342366,
+      "acc": 0.6795980511571255,
+      "balanced_acc": 0.6433125741399763
+    },
+    "DeepFakeDetection": {
+      "auc": 0.8789475928471503,
+      "video_auc": 0.9131368838716285,
+      "acc": 0.8553456666114042,
+      "balanced_acc": 0.7661801317574688
+    },
+    "DFDC": {
+      "auc": 0.7043408020336032,
+      "video_auc": 0.7233330952611274,
+      "acc": 0.6344954433982258,
+      "balanced_acc": 0.6377268914805421
+    },
+    "UADFV": {
+      "auc": 0.8276909787300684,
+      "video_auc": 0.882548937942524,
+      "acc": 0.7431429493384963,
+      "balanced_acc": 0.7430764847885085
+    },
+    "DFDCP": {
+      "auc": 0.7923680246488519,
+      "video_auc": 0.8258921246923707,
+      "acc": 0.722157705260713,
+      "balanced_acc": 0.7217336875511571
+    }
+  },
+  "primary": [
+    "Celeb-DF-v2",
+    "DeepFakeDetection",
+    "DFDC"
+  ],
+  "macro": {
+    "auc": 0.7661893228311708,
+    "video_auc": 0.8082626301889976,
+    "acc": 0.7231463870555852,
+    "balanced_acc": 0.682406532459329
+  },
+  "auc_vs_reproduction_ci95_pp": [
+    1.0131891405768167,
+    2.0980389703472846
+  ],
+  "auc_vs_published_pp": -9.181067716882918,
+  "target_reached": false
+}

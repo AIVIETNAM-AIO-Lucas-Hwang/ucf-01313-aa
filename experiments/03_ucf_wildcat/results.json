@@ -1,0 +1,485 @@
+{
+  "checkpoint_sha256": "37ecfba6df040e8b90a2d75909325669afe8e2797d1d443c9273ab70889a46cd",
+  "data": {
+    "FF-validation": {
+      "frames": 22354,
+      "fake_frames": 17877,
+      "videos": 700,
+      "manifest_sha256": "f634bd68dbb56620c9059e0e2d671f738e379c3588e8c95fe99ececbea35a978"
+    },
+    "Celeb-DF-v2": {
+      "frames": 16420,
+      "fake_frames": 10800,
+      "videos": 518,
+      "manifest_sha256": "75c85672e579463cf2a67abc49629582024984a9353713a1b0ad093ec681d950"
+    },
+    "DeepFakeDetection": {
+      "frames": 102541,
+      "fake_frames": 91800,
+      "videos": 3429,
+      "manifest_sha256": "a52efdf6d256c9cd17aa625421b861327f1d3700ce8f2eceeea096c5a3e0a485"
+    },
+    "DFDC": {
+      "frames": 132116,
+      "fake_frames": 68851,
+      "videos": 4704,
+      "manifest_sha256": "564dc2f9c56fae6ad2e656e42b16b895eec626a045f76540f86894c21594d834"
+    }
+  },
+  "validation_logit_thresholds": {
+    "ucf": -0.06180000305175781,
+    "local_mean": 0.11111629009246826,
+    "wildcat": 3.7184665203094482,
+    "hybrid": 1.9099901914596558
+  },
+  "validation_acc_optimal_thresholds": {
+    "ucf": -2.414818286895752,
+    "local_mean": -2.9786736965179443,
+    "wildcat": 0.7631866335868835,
+    "hybrid": -1.1454793214797974
+  },
+  "datasets": {
+    "FF-validation": {
+      "ucf": {
+        "acc": 0.9394739196564373,
+        "auc": 0.9842237919706683,
+        "balanced_acc": 0.9453317609277273,
+        "recall_fake": 0.9355596576606813,
+        "recall_real": 0.9551038641947733,
+        "video_auc": 0.9946683673469388,
+        "video_acc": 0.96,
+        "val_threshold_acc": 0.9410396349646596,
+        "val_threshold_balanced_acc": 0.9458083941905205,
+        "val_acc_optimal_acc": 0.9511944171065582,
+        "val_acc_optimal_balanced_acc": 0.9250343120348765
+      },
+      "local_mean": {
+        "acc": 0.9409054307953834,
+        "auc": 0.9841305831328564,
+        "balanced_acc": 0.9447199311194185,
+        "recall_fake": 0.9383565475191586,
+        "recall_real": 0.9510833147196783,
+        "video_auc": 0.9945790816326531,
+        "video_acc": 0.9628571428571429,
+        "val_threshold_acc": 0.9405028182875548,
+        "val_threshold_balanced_acc": 0.9454727674075033,
+        "val_acc_optimal_acc": 0.9510602129372819,
+        "val_acc_optimal_balanced_acc": 0.9233598577448217
+      },
+      "wildcat": {
+        "acc": 0.9488234767826788,
+        "auc": 0.9835361393966408,
+        "balanced_acc": 0.9156829354696598,
+        "recall_fake": 0.9709682832690049,
+        "recall_real": 0.8603975876703149,
+        "video_auc": 0.9940051020408164,
+        "video_acc": 0.9657142857142857,
+        "val_threshold_acc": 0.9372371835018342,
+        "val_threshold_balanced_acc": 0.9437658899359307,
+        "val_acc_optimal_acc": 0.9500760490292565,
+        "val_acc_optimal_balanced_acc": 0.9289393062906007
+      },
+      "hybrid": {
+        "acc": 0.9488234767826788,
+        "auc": 0.9839991974044363,
+        "balanced_acc": 0.9354392108514978,
+        "recall_fake": 0.9577669631369916,
+        "recall_real": 0.9131114585660041,
+        "video_auc": 0.994375,
+        "video_acc": 0.9671428571428572,
+        "val_threshold_acc": 0.9374161223942024,
+        "val_threshold_balanced_acc": 0.9445474697805016,
+        "val_acc_optimal_acc": 0.9507918045987296,
+        "val_acc_optimal_balanced_acc": 0.9224386270718022
+      }
+    },
+    "Celeb-DF-v2": {
+      "ucf": {
+        "acc": 0.5697320341047503,
+        "auc": 0.7174306049822063,
+        "balanced_acc": 0.633786740477132,
+        "recall_fake": 0.43074074074074076,
+        "recall_real": 0.8368327402135232,
+        "video_auc": 0.778552544613351,
+        "video_acc": 0.5888030888030888,
+        "val_threshold_acc": 0.5750913520097443,
+        "val_threshold_balanced_acc": 0.6356418874390405,
+        "val_acc_optimal_acc": 0.6655298416565164,
+        "val_acc_optimal_balanced_acc": 0.6542526690391459
+      },
+      "local_mean": {
+        "acc": 0.5755176613885505,
+        "auc": 0.7180719569658627,
+        "balanced_acc": 0.6357526031369448,
+        "recall_fake": 0.44481481481481483,
+        "recall_real": 0.8266903914590747,
+        "video_auc": 0.7768836748182419,
+        "video_acc": 0.5984555984555985,
+        "val_threshold_acc": 0.5718026796589525,
+        "val_threshold_balanced_acc": 0.6340806642941874,
+        "val_acc_optimal_acc": 0.6691230207064556,
+        "val_acc_optimal_balanced_acc": 0.6539544615790167
+      },
+      "wildcat": {
+        "acc": 0.6608404384896468,
+        "auc": 0.7096195795439568,
+        "balanced_acc": 0.6473167918808489,
+        "recall_fake": 0.6901851851851852,
+        "recall_real": 0.6044483985765124,
+        "video_auc": 0.7745538664904164,
+        "video_acc": 0.7084942084942085,
+        "val_threshold_acc": 0.5501827040194884,
+        "val_threshold_balanced_acc": 0.6254970673520496,
+        "val_acc_optimal_acc": 0.6335566382460414,
+        "val_acc_optimal_balanced_acc": 0.644668841439304
+      },
+      "hybrid": {
+        "acc": 0.6222289890377588,
+        "auc": 0.7142649597996573,
+        "balanced_acc": 0.6467256491366812,
+        "recall_fake": 0.5690740740740741,
+        "recall_real": 0.7243772241992883,
+        "video_auc": 0.7769332452081956,
+        "video_acc": 0.667953667953668,
+        "val_threshold_acc": 0.5534104750304507,
+        "val_threshold_balanced_acc": 0.6266279491235007,
+        "val_acc_optimal_acc": 0.6603532277710109,
+        "val_acc_optimal_balanced_acc": 0.6498907671016212
+      }
+    },
+    "DeepFakeDetection": {
+      "ucf": {
+        "acc": 0.7266459269950556,
+        "auc": 0.8410864545054593,
+        "balanced_acc": 0.7548472055137005,
+        "recall_fake": 0.7191721132897604,
+        "recall_real": 0.7905222977376408,
+        "video_auc": 0.8894657300634885,
+        "video_acc": 0.7809857101195684,
+        "val_threshold_acc": 0.7325167493978019,
+        "val_threshold_balanced_acc": 0.7547144424911447,
+        "val_acc_optimal_acc": 0.8196623789508587,
+        "val_acc_optimal_balanced_acc": 0.742058332161962
+      },
+      "local_mean": {
+        "acc": 0.7341941272271579,
+        "auc": 0.8415333727238633,
+        "balanced_acc": 0.7543770383635771,
+        "recall_fake": 0.7288453159041395,
+        "recall_real": 0.7799087608230146,
+        "video_auc": 0.8872985323794789,
+        "video_acc": 0.7868183143773695,
+        "val_threshold_acc": 0.7309661501253157,
+        "val_threshold_balanced_acc": 0.7549582368092941,
+        "val_acc_optimal_acc": 0.8226758077256903,
+        "val_acc_optimal_balanced_acc": 0.7391787972055035
+      },
+      "wildcat": {
+        "acc": 0.8193698130503896,
+        "auc": 0.8396172404763457,
+        "balanced_acc": 0.729440428314205,
+        "recall_fake": 0.843202614379085,
+        "recall_real": 0.615678242249325,
+        "video_auc": 0.8781157959240151,
+        "video_acc": 0.8760571595217265,
+        "val_threshold_acc": 0.7166401731990131,
+        "val_threshold_balanced_acc": 0.7585895730914405,
+        "val_acc_optimal_acc": 0.7953404004251958,
+        "val_acc_optimal_balanced_acc": 0.7421620786435379
+      },
+      "hybrid": {
+        "acc": 0.7828575886718483,
+        "auc": 0.84156430351884,
+        "balanced_acc": 0.7503577687475698,
+        "recall_fake": 0.7914705882352941,
+        "recall_real": 0.7092449492598454,
+        "video_auc": 0.8848590872252142,
+        "video_acc": 0.8355205599300087,
+        "val_threshold_acc": 0.7174008445402327,
+        "val_threshold_balanced_acc": 0.7554383636581591,
+        "val_acc_optimal_acc": 0.8175656566641636,
+        "val_acc_optimal_balanced_acc": 0.7372701581848227
+      }
+    },
+    "DFDC": {
+      "ucf": {
+        "acc": 0.6333298010838959,
+        "auc": 0.7105951322434081,
+        "balanced_acc": 0.6400165411479165,
+        "recall_fake": 0.48186663955498105,
+        "recall_real": 0.7981664427408519,
+        "video_auc": 0.7368759080269811,
+        "video_acc": 0.6462585034013606,
+        "val_threshold_acc": 0.6355097035938115,
+        "val_threshold_balanced_acc": 0.6417027722260625,
+        "val_acc_optimal_acc": 0.651238305731327,
+        "val_acc_optimal_balanced_acc": 0.6497868786952554
+      },
+      "local_mean": {
+        "acc": 0.6348738986950861,
+        "auc": 0.7100532823435841,
+        "balanced_acc": 0.6411581622503641,
+        "recall_fake": 0.4925273416508112,
+        "recall_real": 0.789788982849917,
+        "video_auc": 0.7357440102991846,
+        "video_acc": 0.6454081632653061,
+        "val_threshold_acc": 0.6338747767113748,
+        "val_threshold_balanced_acc": 0.6404855481170283,
+        "val_acc_optimal_acc": 0.6511323382482062,
+        "val_acc_optimal_balanced_acc": 0.6493896141849318
+      },
+      "wildcat": {
+        "acc": 0.6504738260316691,
+        "auc": 0.7084418331939324,
+        "balanced_acc": 0.6493547773096116,
+        "recall_fake": 0.6758217019360648,
+        "recall_real": 0.6228878526831582,
+        "video_auc": 0.732015980370796,
+        "video_acc": 0.6681547619047619,
+        "val_threshold_acc": 0.6155953858730207,
+        "val_threshold_balanced_acc": 0.6254060579834971,
+        "val_acc_optimal_acc": 0.6476732568349026,
+        "val_acc_optimal_balanced_acc": 0.6491467156848183
+      },
+      "hybrid": {
+        "acc": 0.6464167852493263,
+        "auc": 0.7103414195720267,
+        "balanced_acc": 0.6488171005251304,
+        "recall_fake": 0.592046593368288,
+        "recall_real": 0.7055876076819727,
+        "video_auc": 0.7346101236137191,
+        "video_acc": 0.6645408163265306,
+        "val_threshold_acc": 0.6185851827182173,
+        "val_threshold_balanced_acc": 0.6279578156821745,
+        "val_acc_optimal_acc": 0.6514123951678827,
+        "val_acc_optimal_balanced_acc": 0.650286691646595
+      }
+    }
+  },
+  "macro": {
+    "ucf": {
+      "acc": 0.6432359207279006,
+      "auc": 0.7563707305770245,
+      "balanced_acc": 0.6762168290462497,
+      "recall_fake": 0.5439264978618273,
+      "recall_real": 0.8085071602306719,
+      "video_auc": 0.8016313942346068,
+      "video_acc": 0.6720157674413393,
+      "val_threshold_acc": 0.6477059350004525,
+      "val_threshold_balanced_acc": 0.6773530340520826,
+      "val_acc_optimal_acc": 0.7121435087795674,
+      "val_acc_optimal_balanced_acc": 0.6820326266321212
+    },
+    "local_mean": {
+      "acc": 0.6481952291035982,
+      "auc": 0.75655287067777,
+      "balanced_acc": 0.6770959345836287,
+      "recall_fake": 0.5553958241232552,
+      "recall_real": 0.7987960450440021,
+      "video_auc": 0.7999754058323019,
+      "video_acc": 0.6768940253660913,
+      "val_threshold_acc": 0.6455478688318811,
+      "val_threshold_balanced_acc": 0.6765081497401698,
+      "val_acc_optimal_acc": 0.7143103888934507,
+      "val_acc_optimal_balanced_acc": 0.6808409576564841
+    },
+    "wildcat": {
+      "acc": 0.7102280258572352,
+      "auc": 0.7525595510714117,
+      "balanced_acc": 0.6753706658348885,
+      "recall_fake": 0.7364031671667783,
+      "recall_real": 0.6143381645029985,
+      "video_auc": 0.7948952142617425,
+      "video_acc": 0.7509020433068989,
+      "val_threshold_acc": 0.6274727543638408,
+      "val_threshold_balanced_acc": 0.6698308994756624,
+      "val_acc_optimal_acc": 0.6921900985020466,
+      "val_acc_optimal_balanced_acc": 0.6786592119225534
+    },
+    "hybrid": {
+      "acc": 0.6838344543196445,
+      "auc": 0.7553902276301746,
+      "balanced_acc": 0.6819668394697939,
+      "recall_fake": 0.6508637518925521,
+      "recall_real": 0.7130699270470355,
+      "video_auc": 0.7988008186823764,
+      "video_acc": 0.7226716814034023,
+      "val_threshold_acc": 0.6297988340963002,
+      "val_threshold_balanced_acc": 0.6700080428212781,
+      "val_acc_optimal_acc": 0.7097770932010191,
+      "val_acc_optimal_balanced_acc": 0.6791492056443463
+    }
+  },
+  "delta_pp": {
+    "local_mean": {
+      "acc": 0.495930837569758,
+      "auc": 0.018214010074546483,
+      "balanced_acc": 0.08791055373790213,
+      "recall_fake": 1.1469326261427826,
+      "recall_real": -0.9711115186669783,
+      "video_auc": -0.16559884023049642,
+      "video_acc": 0.48782579247520497,
+      "val_threshold_acc": -0.2158066168571393,
+      "val_threshold_balanced_acc": -0.08448843119127636,
+      "val_acc_optimal_acc": 0.21668801138832183,
+      "val_acc_optimal_balanced_acc": -0.11916689756370502
+    },
+    "wildcat": {
+      "acc": 6.699210512933462,
+      "auc": -0.3811179505612827,
+      "balanced_acc": -0.08461632113612172,
+      "recall_fake": 19.2476669304951,
+      "recall_real": -19.416899572767342,
+      "video_auc": -0.6736179972864353,
+      "video_acc": 7.8886275865559625,
+      "val_threshold_acc": -2.0233180636611725,
+      "val_threshold_balanced_acc": -0.7522134576420147,
+      "val_acc_optimal_acc": -1.9953410277520844,
+      "val_acc_optimal_balanced_acc": -0.3373414709567757
+    },
+    "hybrid": {
+      "acc": 4.059853359174392,
+      "auc": -0.0980502946849926,
+      "balanced_acc": 0.5750010423544172,
+      "recall_fake": 10.693725403072474,
+      "recall_real": -9.54372331836364,
+      "video_auc": -0.283057555223043,
+      "video_acc": 5.065591396206304,
+      "val_threshold_acc": -1.7907100904152262,
+      "val_threshold_balanced_acc": -0.7344991230804454,
+      "val_acc_optimal_acc": -0.2366415578548331,
+      "val_acc_optimal_balanced_acc": -0.2883420987774832
+    }
+  },
+  "bootstrap_repeats": 2000,
+  "paired_video_ci95_pp": {
+    "Celeb-DF-v2": {
+      "local_mean": {
+        "acc": [
+          0.3835470708248324,
+          0.757496572962775
+        ],
+        "balanced_acc": [
+          -0.0052696906724905195,
+          0.38055406670101866
+        ]
+      },
+      "wildcat": {
+        "acc": [
+          7.881198279473282,
+          10.293986751794142
+        ],
+        "balanced_acc": [
+          -0.03918491228973377,
+          2.6413182259803474
+        ]
+      },
+      "hybrid": {
+        "acc": [
+          4.493078082695963,
+          6.007218351393668
+        ],
+        "balanced_acc": [
+          0.4474071936683801,
+          2.1245927267103135
+        ]
+      }
+    },
+    "DeepFakeDetection": {
+      "local_mean": {
+        "acc": [
+          0.6883447997272638,
+          0.8234920784748696
+        ],
+        "balanced_acc": [
+          -0.1770961400399898,
+          0.07305942496139728
+        ]
+      },
+      "wildcat": {
+        "acc": [
+          8.834855527903125,
+          9.691512297672972
+        ],
+        "balanced_acc": [
+          -3.3163881862587,
+          -1.7478708283312039
+        ]
+      },
+      "hybrid": {
+        "acc": [
+          5.347839456557855,
+          5.8841311804711545
+        ],
+        "balanced_acc": [
+          -0.9120660424400805,
+          -0.008122816675381343
+        ]
+      }
+    },
+    "DFDC": {
+      "local_mean": {
+        "acc": [
+          0.09429417616316302,
+          0.21913156962190988
+        ],
+        "balanced_acc": [
+          0.05457027112635497,
+          0.17663534161804206
+        ]
+      },
+      "wildcat": {
+        "acc": [
+          1.2078101509579482,
+          2.2513251488918935
+        ],
+        "balanced_acc": [
+          0.4375485733080729,
+          1.4594650712257893
+        ]
+      },
+      "hybrid": {
+        "acc": [
+          0.9721979603507908,
+          1.6501063056204455
+        ],
+        "balanced_acc": [
+          0.5522136770544168,
+          1.2138498007311687
+        ]
+      }
+    },
+    "macro": {
+      "local_mean": {
+        "acc": [
+          0.4263386898243762,
+          0.5641991553466721
+        ],
+        "balanced_acc": [
+          0.006967972372318821,
+          0.16309805607616915
+        ]
+      },
+      "wildcat": {
+        "acc": [
+          6.236562012512229,
+          7.163576094996025
+        ],
+        "balanced_acc": [
+          -0.6289879298773184,
+          0.44634844673673835
+        ]
+      },
+      "hybrid": {
+        "acc": [
+          3.7663154023728094,
+          4.3615325205466196
+        ],
+        "balanced_acc": [
+          0.2400377646310145,
+          0.9011139408798506
+        ]
+      }
+    }
+  }
+}

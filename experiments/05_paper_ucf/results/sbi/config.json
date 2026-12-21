@@ -1,0 +1,24 @@
+{
+  "variant": "sbi",
+  "seed": 1024,
+  "sbi_probability": 0.5,
+  "lr": 0.0002,
+  "weight_decay": 0.0005,
+  "batch_pairs": 16,
+  "patience": 3,
+  "min_delta": 0.001,
+  "min_epochs": 6,
+  "max_epochs": 15,
+  "selection": "FF-validation frame ROC AUC",
+  "imagenet_sha256": "b56906886cbaf573fc8819216d2dcc753fb564fa81a7733a0f2620b2a1973f7a",
+  "hashes": {
+    "fit.py": "cd5a0192900128b9b3b04006cda94185e563f16c8fa23bb0b49ab5b44b048b17",
+    "model.py": "18d5c8da170393244cfc2ff649e19b627a73c6f62f6d27ea272434eacae7e1f4",
+    "data.py": "2b4b6e8751102cb9ba981d8485ea6d63b6b2687cd62a45c2ac68f873ef053e42",
+    "self_blend.py": "b900ee0a64267955c1c20e3f4fba8796ea2bffb6de3be97772c304897e248b16"
+  },
+  "manifests": {
+    "FaceForensics++.json": "3139d4580f8e8032652dd9f2e4ffdd7dfd759b5166291a80e458c5464cc04478",
+    "FF-validation.json": "f634bd68dbb56620c9059e0e2d671f738e379c3588e8c95fe99ececbea35a978"
+  }
+}

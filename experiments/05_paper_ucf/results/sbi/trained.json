@@ -1,0 +1,10 @@
+{
+  "variant": "sbi",
+  "epochs": 9,
+  "best_at": [
+    9,
+    2872
+  ],
+  "validation_auc": 0.9845735312714214,
+  "checkpoint_sha256": "2f02088d6ddd76acb21ee80d931394e2baa58e91acade07ce945ac6c705c152a"
+}

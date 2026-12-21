@@ -1,0 +1,5 @@
+{
+  "validation_auc": 0.9825672110375157,
+  "checkpoint_sha256": "9a24768104a738f01e4aa42244a9e2fa6c6f9fdf8e4321ecd9afb1a75aba8a4f",
+  "primary_head": "hybrid"
+}

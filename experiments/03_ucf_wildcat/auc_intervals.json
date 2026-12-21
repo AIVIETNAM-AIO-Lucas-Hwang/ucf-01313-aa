@@ -1,0 +1,285 @@
+{
+  "repeats": 1000,
+  "delta_auc_ci95_pp": {
+    "Celeb-DF-v2": {
+      "original_local_mean_vs_single_ucf": [
+        0.001331536890294695,
+        0.12974820251549363
+      ],
+      "original_wildcat_vs_single_ucf": [
+        -1.1897805085909128,
+        -0.3733419763360858
+      ],
+      "original_hybrid_vs_single_ucf": [
+        -0.5176957047379516,
+        -0.11738341394488826
+      ],
+      "replicate_ucf_vs_single_ucf": [
+        0.6910941167477789,
+        3.9651821957821696
+      ],
+      "replicate_local_mean_vs_single_ucf": [
+        0.8327036269758817,
+        4.1229524283828525
+      ],
+      "replicate_local_mean_vs_same_ucf": [
+        0.07671970717614579,
+        0.2152984591800064
+      ],
+      "replicate_wildcat_vs_single_ucf": [
+        0.6033533979677985,
+        4.138647484349116
+      ],
+      "replicate_wildcat_vs_same_ucf": [
+        -0.29289279486467007,
+        0.34686607480742193
+      ],
+      "replicate_hybrid_vs_single_ucf": [
+        0.7354350538976308,
+        4.123662493936461
+      ],
+      "replicate_hybrid_vs_same_ucf": [
+        -0.08691235260763236,
+        0.2804902070912882
+      ],
+      "ensemble_ucf_vs_single_ucf": [
+        1.2130056861697178,
+        2.7709929772862667
+      ],
+      "ensemble_local_mean_vs_single_ucf": [
+        1.3079380525542363,
+        2.888181111352523
+      ],
+      "ensemble_local_mean_vs_same_ucf": [
+        0.041886887008924234,
+        0.20276693511638771
+      ],
+      "ensemble_wildcat_vs_single_ucf": [
+        0.8522799067411411,
+        2.844312471817252
+      ],
+      "ensemble_wildcat_vs_same_ucf": [
+        -0.5049229185204548,
+        0.24480181646059906
+      ],
+      "ensemble_hybrid_vs_single_ucf": [
+        1.1080169894894072,
+        2.889373234797041
+      ],
+      "ensemble_hybrid_vs_same_ucf": [
+        -0.19340885759215054,
+        0.2241437080024308
+      ]
+    },
+    "DeepFakeDetection": {
+      "original_local_mean_vs_single_ucf": [
+        0.005130747524373369,
+        0.08407597529112937
+      ],
+      "original_wildcat_vs_single_ucf": [
+        -0.32570136346067896,
+        0.03372874002780052
+      ],
+      "original_hybrid_vs_single_ucf": [
+        -0.05233186392533923,
+        0.14789338936854354
+      ],
+      "replicate_ucf_vs_single_ucf": [
+        -1.597777677734618,
+        -0.06314511365955064
+      ],
+      "replicate_local_mean_vs_single_ucf": [
+        -1.4907762065776702,
+        0.07195070934423536
+      ],
+      "replicate_local_mean_vs_same_ucf": [
+        0.08406417340841049,
+        0.15914698355002227
+      ],
+      "replicate_wildcat_vs_single_ucf": [
+        -1.434935396526801,
+        0.21521510432988572
+      ],
+      "replicate_wildcat_vs_same_ucf": [
+        0.0815199532522598,
+        0.38470025006582886
+      ],
+      "replicate_hybrid_vs_single_ucf": [
+        -1.4416252025089424,
+        0.17434024519362373
+      ],
+      "replicate_hybrid_vs_same_ucf": [
+        0.11009639579018404,
+        0.2972480716904516
+      ],
+      "ensemble_ucf_vs_single_ucf": [
+        0.10557105335116752,
+        0.8477829735401767
+      ],
+      "ensemble_local_mean_vs_single_ucf": [
+        0.1527583924661602,
+        0.8995401123548532
+      ],
+      "ensemble_local_mean_vs_same_ucf": [
+        0.007511388941196241,
+        0.08500491655289599
+      ],
+      "ensemble_wildcat_vs_single_ucf": [
+        0.07753238666915992,
+        0.9779056993099722
+      ],
+      "ensemble_wildcat_vs_same_ucf": [
+        -0.10354802262979579,
+        0.22602660837263003
+      ],
+      "ensemble_hybrid_vs_single_ucf": [
+        0.17980720119699867,
+        1.0072849337484684
+      ],
+      "ensemble_hybrid_vs_same_ucf": [
+        0.02296286995521063,
+        0.21973476647764528
+      ]
+    },
+    "DFDC": {
+      "original_local_mean_vs_single_ucf": [
+        -0.07774005700489278,
+        -0.031977195828693246
+      ],
+      "original_wildcat_vs_single_ucf": [
+        -0.40645448819279756,
+        -0.03378491997123979
+      ],
+      "original_hybrid_vs_single_ucf": [
+        -0.12212421399502682,
+        0.06881372835348341
+      ],
+      "replicate_ucf_vs_single_ucf": [
+        -0.6299824024363712,
+        0.5695157570488797
+      ],
+      "replicate_local_mean_vs_single_ucf": [
+        -0.5883651062056069,
+        0.604333915670685
+      ],
+      "replicate_local_mean_vs_same_ucf": [
+        0.008824705609935812,
+        0.06177248459365097
+      ],
+      "replicate_wildcat_vs_single_ucf": [
+        -0.4243257705627712,
+        0.8843446868651946
+      ],
+      "replicate_wildcat_vs_same_ucf": [
+        0.07912590959263,
+        0.419236303160018
+      ],
+      "replicate_hybrid_vs_single_ucf": [
+        -0.4537584072388154,
+        0.7992517820108427
+      ],
+      "replicate_hybrid_vs_same_ucf": [
+        0.11193384207486001,
+        0.29219168019892133
+      ],
+      "ensemble_ucf_vs_single_ucf": [
+        0.4455732460310524,
+        1.0228427808022804
+      ],
+      "ensemble_local_mean_vs_single_ucf": [
+        0.4256594554444429,
+        1.0083713540690304
+      ],
+      "ensemble_local_mean_vs_same_ucf": [
+        -0.04190021583785147,
+        0.009251899761957835
+      ],
+      "ensemble_wildcat_vs_single_ucf": [
+        0.4186328320326324,
+        1.1669195207719645
+      ],
+      "ensemble_wildcat_vs_same_ucf": [
+        -0.115208061656,
+        0.24392742222276687
+      ],
+      "ensemble_hybrid_vs_single_ucf": [
+        0.5189317788341308,
+        1.1738334278157296
+      ],
+      "ensemble_hybrid_vs_same_ucf": [
+        0.022029079238582716,
+        0.21089093092454017
+      ]
+    },
+    "macro": {
+      "original_local_mean_vs_single_ucf": [
+        -0.008658381477307797,
+        0.04424619340546609
+      ],
+      "original_wildcat_vs_single_ucf": [
+        -0.5310147663568662,
+        -0.2167040382499439
+      ],
+      "original_hybrid_vs_single_ucf": [
+        -0.17667710956834365,
+        -0.018519120989601585
+      ],
+      "replicate_ucf_vs_single_ucf": [
+        -0.16203872362361538,
+        1.1144419333905304
+      ],
+      "replicate_local_mean_vs_single_ucf": [
+        -0.061047081420896314,
+        1.2211122958583838
+      ],
+      "replicate_local_mean_vs_same_ucf": [
+        0.07399569551354429,
+        0.12979702030486623
+      ],
+      "replicate_wildcat_vs_single_ucf": [
+        -0.010740390548770722,
+        1.3193746261248256
+      ],
+      "replicate_wildcat_vs_same_ucf": [
+        0.03944323982436354,
+        0.3086459017883561
+      ],
+      "replicate_hybrid_vs_single_ucf": [
+        -0.010738946854637886,
+        1.3075510621111819
+      ],
+      "replicate_hybrid_vs_same_ucf": [
+        0.08828729769344179,
+        0.24716493951973642
+      ],
+      "ensemble_ucf_vs_single_ucf": [
+        0.7551344268059268,
+        1.352161131268277
+      ],
+      "ensemble_local_mean_vs_single_ucf": [
+        0.7976176881536184,
+        1.4041042021232564
+      ],
+      "ensemble_local_mean_vs_same_ucf": [
+        0.01902899513520795,
+        0.08070998275981787
+      ],
+      "ensemble_wildcat_vs_single_ucf": [
+        0.6653576879299536,
+        1.4525242276261434
+      ],
+      "ensemble_wildcat_vs_same_ucf": [
+        -0.15641106415225509,
+        0.15319515896392974
+      ],
+      "ensemble_hybrid_vs_single_ucf": [
+        0.7935188382298031,
+        1.4831504475473936
+      ],
+      "ensemble_hybrid_vs_same_ucf": [
+        -0.0013819327198105746,
+        0.1701117497922891
+      ]
+    }
+  }
+}
